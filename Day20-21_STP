@@ -51,5 +51,5 @@ the port gets shutdown because of bpdu, reconnecting anything to the port wont w
 basically disable stp on the port) or by doing it by default with "spanning-tree portfast bpdufilter default" (which is activated only on portfast ports, and if it receives
 bpdu, portfast and bpdu filter are disabled and it acts as normal STP port). In general, we should only enable bpdu filter by default (we should have a good reason to do it
 per-port).
-
+-Root Guard: prevents a port from becoming a root port by disabling it if superior BPDUs are received, forcing it to be a root bridge.
 ***Good to revise the different cases with portfast, BPDU Guard, BPDU Filter, and what would happen if the port receive/sends bpdu
