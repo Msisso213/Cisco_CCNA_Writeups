@@ -55,7 +55,8 @@ per-port).
 our control. We go on the int using conf t and do spanning-tree guard root. In this case, both that port and the port it faces will be designated. The issue is that the link
 between these ports will be broken since the port we manage will be disabled. In this case, we have to solve the issue that disabled the port and made it in broken (BKN) state 
 (decide on the correct root bridge).
--Loop Guard: prevents loops by disabling a port if it stops receiving bpdus, ensuring it doesn't enter in forwarding state. When a port has loop guard enabled and the max age timer
-counts down to 0, instead of switching to designated port and transitionning to forwarding state, it will enter in broken state (BKN). Loop guard can be enabled on specific 
-interfaces or by default. Usually, it should be enabled on root and non-designated ports (ports that are supposed to receive bpdu).
+-Loop Guard: prevents loops by disabling a port if it stops receiving bpdus (for example if a software prevents a switch from sending bpdu or a hardware issue causing a 
+unidirectional link), ensuring it doesn't enter in forwarding state. When a port has loop guard enabled and the max age timer counts down to 0, instead of switching to designated
+port and transitionning to forwarding state, it will enter in broken state (BKN). Loop guard can be enabled on specific interfaces or by default. Usually, it should be enabled
+on root and non-designated ports (ports that are supposed to receive bpdu).
 ***Good to revise the different cases with portfast, BPDU Guard, BPDU Filter, and what would happen if the port receive/sends bpdu
